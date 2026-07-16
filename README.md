@@ -1,0 +1,82 @@
+# 新年刮刮樂 - 過年闖關小遊戲
+
+一個純前端、可直接部署在 GitHub Pages 上的小遊戲。玩法模仿「我不是機器人」驗證畫面，
+玩家需要通過幾關九宮格挑戰，全部答對後顯示中獎畫面，截圖給主辦人即可領獎。
+
+## 專案結構
+
+```
+cny-game/
+├── index.html      首頁 + 三個遊戲畫面（HTML 結構）
+├── style.css        所有樣式
+├── script.js        遊戲邏輯（畫面切換、答案判定）
+├── questions.js      題目資料（之後改題目只要改這個檔案）
+└── README.md
+```
+
+## 如何在本機測試（用 VS Code）
+
+1. 用 VS Code 打開這個資料夾（檔案 -> 開啟資料夾）
+2. 安裝 VS Code 的擴充套件 **Live Server**（在左側擴充套件圖示搜尋 "Live Server" 安裝）
+3. 在 `index.html` 上按右鍵，選擇 **Open with Live Server**
+4. 瀏覽器會自動打開，之後你改任何檔案存檔，畫面會自動重新整理
+
+## 如何發布到 GitHub Pages（第一次操作，完整步驟）
+
+### 第 1 步：建立 GitHub 帳號與新的 Repository
+
+1. 前往 [github.com](https://github.com) 註冊或登入帳號
+2. 右上角點「+」→「New repository」
+3. Repository name 建議取例如 `cny-game`
+4. 選擇 **Public**（GitHub Pages 免費版需要 Public repo，除非你有付費方案）
+5. 不要勾選 "Add a README file"（我們已經有自己的檔案了）
+6. 點選 **Create repository**
+
+### 第 2 步：把本機專案傳到 GitHub
+
+在 VS Code 裡打開這個資料夾的終端機（選單「終端機」→「新增終端機」），依序輸入以下指令：
+
+```bash
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/你的帳號/cny-game.git
+git push -u origin main
+```
+
+> 如果你的電腦還沒裝過 git，先到 [git-scm.com](https://git-scm.com) 下載安裝。
+> 第一次 push 時會要求你登入 GitHub 帳號授權，照畫面指示操作即可。
+
+### 第 3 步：開啟 GitHub Pages 功能
+
+1. 打開你剛剛建立的 repository 網頁（`github.com/你的帳號/cny-game`）
+2. 點選上方選單的 **Settings**
+3. 左側選單找到 **Pages**
+4. 在 "Build and deployment" 底下的 **Branch**，選擇 `main`，資料夾選 `/ (root)`
+5. 點 **Save**
+6. 等 1~2 分鐘，重新整理這個頁面，畫面上方會出現一個網址，
+   格式類似：`https://你的帳號.github.io/cny-game/`
+
+這個網址就是可以傳給家人的遊戲連結。
+
+### 之後要更新內容（改題目、改文字）怎麼做？
+
+1. 在 VS Code 修改檔案（例如 `questions.js` 改題目）
+2. 存檔後在終端機輸入：
+
+```bash
+git add .
+git commit -m "更新題目"
+git push
+```
+
+3. GitHub Pages 會自動在 1 分鐘內更新網站內容，不需要重新設定
+
+## 之後可以怎麼延伸
+
+- 把題目從 3 題擴充到 5~10 題：直接照 `questions.js` 現有格式往下加即可
+- 想放真實圖片：把圖片放進 `assets/images/` 資料夾，題目裡的 `type` 改成 `"image"`，
+  `value` 填圖片路徑（例如 `assets/images/q1.png`）
+- 想改配色：主要顏色都在 `style.css` 最上面幾行（例如 `#7a1518` 是背景紅色、
+  `#ffb703` 是首頁按鈕金色）

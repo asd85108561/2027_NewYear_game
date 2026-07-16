@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: linear-gradient(180deg, #7a1518, #a12227);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ---------- 首頁 ---------- */
+
+.home {
+  text-align: center;
+  color: #fff8ee;
+  max-width: 360px;
+}
+
+.home .emoji-title {
+  font-size: 56px;
+  margin-bottom: 8px;
+}
+
+.home h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #ffe8b8;
+}
+
+.home p {
+  font-size: 14px;
+  color: #f3d9c4;
+  margin: 0 0 28px;
+}
+
+.primary-btn {
+  background: #ffb703;
+  color: #7a1518;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c98600;
+}
+
+.primary-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c98600;
+}
+
+/* ---------- 遮罩 ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 模仿驗證框：checkbox 起手式 ---------- */
+
+.captcha-box {
+  background: #fff;
+  border: 1px solid #d3d3d3;
+  border-radius: 4px;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.captcha-check-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.captcha-checkbox {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #bbb;
+  border-radius: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.captcha-checkbox.checked {
+  border-color: #4285f4;
+}
+
+.captcha-checkbox.checked::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 7px;
+  height: 13px;
+  border: solid #4285f4;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.captcha-checkbox .spinner {
+  position: absolute;
+  inset: -2px;
+  border: 3px solid #eee;
+  border-top-color: #4285f4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+.captcha-checkbox.loading .spinner {
+  display: block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.captcha-check-row span {
+  font-size: 14px;
+  color: #444;
+}
+
+.captcha-badge {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 10px;
+  color: #999;
+  text-align: right;
+}
+
+/* ---------- 九宮格驗證挑戰畫面 ---------- */
+
+.grid-box {
+  background: #fff;
+  border-radius: 4px;
+  width: 320px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.grid-header {
+  background: #4285f4;
+  color: #fff;
+  padding: 14px 16px;
+}
+
+.grid-header .title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.grid-header .sub {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.grid-progress {
+  font-size: 11px;
+  padding: 6px 16px;
+  color: #777;
+  background: #fafafa;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  position: relative;
+  background: #fff;
+  user-select: none;
+}
+
+.tile.text-tile {
+  font-size: 14px;
+}
+
+.tile.selected {
+  background: rgba(66, 133, 244, 0.12);
+}
+
+.tile.selected::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #4285f4;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.grid-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #eee;
+}
+
+.verify-btn {
+  background: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 18px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.feedback {
+  font-size: 12px;
+  padding: 0 16px 10px;
+  min-height: 16px;
+}
+
+.feedback.error {
+  color: #c0392b;
+}
+
+.feedback.success {
+  color: #2e7d32;
+}
+
+/* ---------- 中獎畫面 ---------- */
+
+.win-box {
+  background: #fff8ee;
+  border-radius: 16px;
+  width: 300px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.win-box .emoji {
+  font-size: 52px;
+}
+
+.win-box h2 {
+  color: #c0392b;
+  font-size: 20px;
+  margin: 12px 0 6px;
+}
+
+.win-box p {
+  font-size: 13px;
+  color: #8a5a2a;
+  margin: 0 0 20px;
+}
+
+.win-box .code {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #c0392b;
+  background: #fff;
+  border: 1px dashed #c0392b;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 13px;
+  cursor: pointer;
+}

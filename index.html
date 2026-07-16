@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>新年刮刮樂</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 首頁 -->
+  <div class="home" id="homeScreen">
+    <div class="emoji-title">🧧</div>
+    <h1>新年刮刮樂</h1>
+    <p>完成人類驗證即可領取你的刮刮樂卡片</p>
+    <button class="primary-btn" id="claimBtn">領取刮刮樂卡片</button>
+  </div>
+
+  <!-- 第一層：仿「我不是機器人」checkbox -->
+  <div class="overlay hidden" id="checkOverlay">
+    <div class="captcha-box">
+      <div class="captcha-check-row">
+        <div class="captcha-checkbox" id="robotCheckbox">
+          <div class="spinner"></div>
+        </div>
+        <span>我不是機器人</span>
+      </div>
+      <div class="captcha-badge">人類驗證系統</div>
+    </div>
+  </div>
+
+  <!-- 第二層：九宮格挑戰 -->
+  <div class="overlay hidden" id="gridOverlay">
+    <div class="grid-box">
+      <div class="grid-header">
+        <div class="title" id="gridPrompt">請選出所有符合條件的方格</div>
+        <div class="sub">選好之後點選「驗證」</div>
+      </div>
+      <div class="grid-progress" id="gridProgress">第 1 / 3 關</div>
+      <div class="tile-grid" id="tileGrid"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="grid-footer">
+        <button class="verify-btn" id="verifyBtn">驗證</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第三層：中獎畫面 -->
+  <div class="overlay hidden" id="winOverlay">
+    <div class="win-box">
+      <div class="emoji">🎉</div>
+      <h2 id="prizeText">中獎了，獲得紅包一包</h2>
+      <p>請將此畫面截圖給主辦人領獎</p>
+      <div class="code" id="winCode">0000</div>
+      <button class="secondary-btn" id="restartBtn">回到首頁</button>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
