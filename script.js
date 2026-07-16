@@ -64,14 +64,14 @@ function buildRunQuestions(rng) {
     const pool = QUESTION_POOLS[poolName];
     const picked = pickRandom(pool, rng);
 
-    // 踩地雷、西洋棋這類玩法沒有 options 陣列（棋盤/地雷版面是另外產生的），不需要洗牌
-    if (picked.type === "minesweeper" || picked.type === "chess-mate1") {
-      return picked;
-    }
-
     // 圖片辨識題：選項要從 IMAGE_POOLS 動態組出來
     if (picked.imageSet) {
       return { ...picked, options: buildImageOptions(picked, rng) };
+    }
+
+    // 沒有 options 陣列的玩法（踩地雷、西洋棋、熄燈禁區…）沒有選項可以洗牌，直接原樣回傳
+    if (!picked.options) {
+      return picked;
     }
 
     // shuffle: false 的題目（例如敘述依賴畫面位置的邏輯題）要保持原本順序
