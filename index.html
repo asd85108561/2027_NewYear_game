@@ -34,7 +34,7 @@
     <div class="grid-box">
       <div class="grid-header">
         <div class="title" id="gridPrompt">請選出所有符合條件的方格</div>
-        <div class="sub">選好之後點選「驗證」</div>
+        <div class="sub" id="gridSub">選好之後點選「驗證」</div>
       </div>
       <div class="grid-progress" id="gridProgress">第 1 / 3 關</div>
       <div class="tile-grid" id="tileGrid"></div>
@@ -45,13 +45,18 @@
     </div>
   </div>
 
-  <!-- 第三層：中獎畫面 -->
+  <!-- 第三層：中獎畫面（含刮刮樂互動） -->
   <div class="overlay hidden" id="winOverlay">
     <div class="win-box">
-      <div class="emoji">🎉</div>
-      <h2 id="prizeText">中獎了，獲得紅包一包</h2>
-      <p>請將此畫面截圖給主辦人領獎</p>
-      <div class="code" id="winCode">0000</div>
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="scratch-content">
+          <div class="emoji">🎉</div>
+          <h2 id="prizeText">中獎了，獲得紅包一包</h2>
+          <div class="code" id="winCode">0000</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="scratch-caption">刮開後請將畫面截圖給主辦人領獎</p>
       <button class="secondary-btn" id="restartBtn">回到首頁</button>
     </div>
   </div>

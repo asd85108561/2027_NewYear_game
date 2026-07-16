@@ -76,6 +76,8 @@ git push
 ## 之後可以怎麼延伸
 
 - 把題目從 3 題擴充到 5~10 題：直接照 `questions.js` 現有格式往下加即可
+- 每一關可以用 `type` 欄位切換玩法：`"select"`（預設，多選正確方格）或 `"minesweeper"`（踩地雷，點格子翻開、踩到雷重來這一關、翻開所有安全格子就過關）
+- 每一關可以用 `size` 欄位控制格數：3（3x3）、4（4x4）、5（5x5），多選題玩法的 `options` 數量要等於 `size * size`；踩地雷玩法則另外用 `mineCount` 決定地雷數量
 - 想放真實圖片：把圖片放進 `assets/images/` 資料夾，題目裡的 `type` 改成 `"image"`，
   `value` 填圖片路徑（例如 `assets/images/q1.png`）
 - 想改配色：主要顏色都在 `style.css` 最上面幾行（例如 `#7a1518` 是背景紅色、
