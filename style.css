@@ -208,6 +208,15 @@ body {
   font-size: calc(14px - (var(--grid-size, 3) - 3) * 2px);
 }
 
+.tile.statement-tile {
+  font-size: calc(15px - (var(--grid-size, 3) - 3) * 1px);
+  font-weight: 400;
+  white-space: normal;
+  line-height: 1.4;
+  padding: 10px;
+  text-align: center;
+}
+
 .tile.covered {
   background: #eef3fc;
   border-color: #cddcf3;

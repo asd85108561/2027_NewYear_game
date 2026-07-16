@@ -1,5 +1,7 @@
 // ============================================
-// 遊戲邏輯
+// 主流程：畫面切換、驗證動畫、刮刮樂互動
+// 各關卡的實際玩法邏輯在 games/ 資料夾底下，
+// 這個檔案只負責「串起整個遊戲流程」
 // ============================================
 
 const homeScreen = document.getElementById("homeScreen");
@@ -24,16 +26,48 @@ const scratchWrapper = document.getElementById("scratchWrapper");
 const scratchCanvas = document.getElementById("scratchCanvas");
 
 let currentQuestionIndex = 0;
-let selectedTiles = new Set();
 let scratchCtx = null;
 let isScratching = false;
+let runQuestions = [];
 
-// 踩地雷關卡專用狀態
-let mineGrid = null;
-let mineRevealed = null;
-let minesPlaced = false;
-let currentMineSize = 0;
-let currentMineCount = 0;
+// 從題庫（QUESTION_POOLS）跟關卡順序（LEVEL_PLAN）建立這一輪實際要玩的題目清單。
+// 用種子亂數挑題、洗牌選項，讓每次玩都會有點不一樣，但同一輪遊戲內的隨機性是固定的。
+function buildRunQuestions(rng) {
+  return LEVEL_PLAN.map((poolName) => {
+    const pool = QUESTION_POOLS[poolName];
+    const picked = pickRandom(pool, rng);
+
+    // 踩地雷關卡本身就是每次重新灑地雷，不需要洗牌選項
+    if (picked.type === "minesweeper") {
+      return picked;
+    }
+
+    // shuffle: false 的題目（例如敘述依賴畫面位置的邏輯題）要保持原本順序
+    if (picked.shuffle === false) {
+      return picked;
+    }
+
+    return { ...picked, options: shuffleArray(picked.options, rng) };
+  });
+}
+
+// 提供給每個玩法模組使用的共用工具（見 games/*.js 開頭註解說明介面）
+const gameCtx = {
+  tileGrid,
+  gridSub,
+  setFeedback(text, type) {
+    feedback.textContent = text;
+    feedback.className = "feedback" + (type ? " " + type : "");
+  },
+  onComplete() {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < runQuestions.length) {
+      startQuestion();
+    } else {
+      showWin();
+    }
+  }
+};
 
 // ---------- 首頁按鈕：跳出第一層 checkbox 驗證 ----------
 claimBtn.addEventListener("click", () => {
@@ -56,225 +90,42 @@ robotCheckbox.addEventListener("click", () => {
     setTimeout(() => {
       checkOverlay.classList.add("hidden");
       currentQuestionIndex = 0;
+      runQuestions = buildRunQuestions(createSeededRandom(Date.now()));
       startQuestion();
       gridOverlay.classList.remove("hidden");
     }, 500);
   }, 900);
 });
 
-// ---------- 顯示目前這一題 ----------
+// ---------- 顯示目前這一題：依 type 交給對應的玩法模組處理 ----------
 function startQuestion() {
-  const q = QUESTIONS[currentQuestionIndex];
-  feedback.textContent = "";
-  feedback.className = "feedback";
+  const q = runQuestions[currentQuestionIndex];
+  const type = q.type || "select";
+
+  gameCtx.setFeedback("", "");
   gridPrompt.textContent = q.prompt;
-  gridProgress.textContent = `第 ${currentQuestionIndex + 1} / ${QUESTIONS.length} 關`;
+  gridProgress.textContent = `第 ${currentQuestionIndex + 1} / ${runQuestions.length} 關`;
 
-  if (q.type === "minesweeper") {
-    gridSub.textContent = "點格子翻開，小心別踩到地雷";
-    verifyBtn.classList.add("hidden");
-    startMinesweeper(q);
-  } else {
-    gridSub.textContent = "選好之後點選「驗證」";
-    verifyBtn.classList.remove("hidden");
-    selectedTiles = new Set();
-    renderTiles(q);
-  }
-}
+  // 目前只有「select」玩法需要顯示驗證按鈕，其餘玩法靠互動本身判定過關
+  verifyBtn.classList.toggle("hidden", type !== "select");
 
-// ---------- 畫出九宮格 ----------
-function renderTiles(q) {
-  tileGrid.innerHTML = "";
-  tileGrid.style.setProperty("--grid-size", q.size || 3);
-  q.options.forEach((opt, i) => {
-    const tile = document.createElement("div");
-    tile.className = "tile" + (opt.type === "text" ? " text-tile" : "");
-    if (selectedTiles.has(i)) tile.classList.add("selected");
-
-    if (opt.type === "image") {
-      const img = document.createElement("img");
-      img.src = opt.value;
-      img.alt = opt.label || "";
-      img.style.width = "100%";
-      img.style.height = "100%";
-      img.style.objectFit = "cover";
-      tile.appendChild(img);
-    } else {
-      tile.textContent = opt.value;
-    }
-
-    tile.addEventListener("click", () => {
-      if (selectedTiles.has(i)) {
-        selectedTiles.delete(i);
-      } else {
-        selectedTiles.add(i);
-      }
-      renderTiles(q);
-    });
-
-    tileGrid.appendChild(tile);
-  });
-}
-
-// ---------- 驗證按鈕：比對答案（只用在多選題玩法） ----------
-verifyBtn.addEventListener("click", () => {
-  const q = QUESTIONS[currentQuestionIndex];
-  if (q.type === "minesweeper") return;
-
-  const correctIndexes = q.options
-    .map((opt, i) => (opt.correct ? i : null))
-    .filter((i) => i !== null);
-
-  const isCorrect =
-    correctIndexes.length === selectedTiles.size &&
-    correctIndexes.every((i) => selectedTiles.has(i));
-
-  if (isCorrect) {
-    feedback.textContent = "驗證成功";
-    feedback.className = "feedback success";
-    setTimeout(() => {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < QUESTIONS.length) {
-        startQuestion();
-      } else {
-        showWin();
-      }
-    }, 500);
-  } else {
-    feedback.textContent = "選擇不正確，請再試一次";
-    feedback.className = "feedback error";
-  }
-});
-
-// ---------- 踩地雷玩法 ----------
-
-function startMinesweeper(q) {
-  currentMineSize = q.size || 5;
-  currentMineCount = q.mineCount || 4;
-  minesPlaced = false;
-  mineGrid = new Array(currentMineSize * currentMineSize).fill(false);
-  mineRevealed = new Array(currentMineSize * currentMineSize).fill(false);
-  tileGrid.style.setProperty("--grid-size", currentMineSize);
-  renderMinesweeper();
-}
-
-// 玩家點的第一格保證不是地雷，才隨機灑地雷（避免一開局就爆炸）
-function placeMines(excludeIndex) {
-  const total = currentMineSize * currentMineSize;
-  const candidates = [];
-  for (let i = 0; i < total; i++) {
-    if (i !== excludeIndex) candidates.push(i);
-  }
-  for (let i = candidates.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-  }
-  candidates.slice(0, currentMineCount).forEach((i) => {
-    mineGrid[i] = true;
-  });
-  minesPlaced = true;
-}
-
-function mineNeighbors(index) {
-  const row = Math.floor(index / currentMineSize);
-  const col = index % currentMineSize;
-  const result = [];
-  for (let dr = -1; dr <= 1; dr++) {
-    for (let dc = -1; dc <= 1; dc++) {
-      if (dr === 0 && dc === 0) continue;
-      const r = row + dr;
-      const c = col + dc;
-      if (r >= 0 && r < currentMineSize && c >= 0 && c < currentMineSize) {
-        result.push(r * currentMineSize + c);
-      }
-    }
-  }
-  return result;
-}
-
-function countAdjacentMines(index) {
-  return mineNeighbors(index).filter((i) => mineGrid[i]).length;
-}
-
-function revealMineCell(index) {
-  if (mineRevealed[index]) return;
-  mineRevealed[index] = true;
-
-  if (mineGrid[index]) {
-    renderMinesweeper();
-    feedback.textContent = "踩到地雷了，重新來一次這關";
-    feedback.className = "feedback error";
-    const q = QUESTIONS[currentQuestionIndex];
-    setTimeout(() => {
-      startMinesweeper(q);
-    }, 1200);
+  const gameModule = window.GAMES && window.GAMES[type];
+  if (!gameModule) {
+    console.error(`找不到對應的玩法模組："${type}"，請確認 games/ 資料夾裡有對應檔案`);
     return;
   }
-
-  // 周圍沒有地雷的話，自動展開相鄰的空白區域（經典踩地雷手感）
-  if (countAdjacentMines(index) === 0) {
-    mineNeighbors(index).forEach((i) => {
-      if (!mineRevealed[i]) revealMineCell(i);
-    });
-  }
+  gameModule.start(q, gameCtx);
 }
 
-const MINE_NUM_COLORS = ["", "#1565c0", "#2e7d32", "#c62828", "#283593", "#6d4c41", "#00838f", "#424242", "#757575"];
-
-function renderMinesweeper() {
-  tileGrid.innerHTML = "";
-  const total = currentMineSize * currentMineSize;
-
-  for (let i = 0; i < total; i++) {
-    const tile = document.createElement("div");
-    tile.className = "tile";
-
-    if (mineRevealed[i]) {
-      tile.classList.add("revealed");
-      if (mineGrid[i]) {
-        tile.classList.add("mine-hit");
-        tile.textContent = "💣";
-      } else {
-        const count = countAdjacentMines(i);
-        if (count > 0) {
-          tile.textContent = String(count);
-          tile.style.color = MINE_NUM_COLORS[count];
-        }
-      }
-    } else {
-      tile.classList.add("covered");
-      tile.addEventListener("click", () => {
-        if (!minesPlaced) placeMines(i);
-        revealMineCell(i);
-        renderMinesweeper();
-        checkMinesweeperWin();
-      });
-    }
-
-    tileGrid.appendChild(tile);
+// ---------- 驗證按鈕：轉交給目前這關的玩法模組處理 ----------
+verifyBtn.addEventListener("click", () => {
+  const q = runQuestions[currentQuestionIndex];
+  const type = q.type || "select";
+  const gameModule = window.GAMES && window.GAMES[type];
+  if (gameModule && typeof gameModule.handleVerify === "function") {
+    gameModule.handleVerify();
   }
-}
-
-function checkMinesweeperWin() {
-  const total = currentMineSize * currentMineSize;
-  const safeTotal = total - currentMineCount;
-  let safeRevealed = 0;
-  for (let i = 0; i < total; i++) {
-    if (mineRevealed[i] && !mineGrid[i]) safeRevealed++;
-  }
-  if (safeRevealed === safeTotal) {
-    feedback.textContent = "全部安全方格都找到了！";
-    feedback.className = "feedback success";
-    setTimeout(() => {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < QUESTIONS.length) {
-        startQuestion();
-      } else {
-        showWin();
-      }
-    }, 600);
-  }
-}
+});
 
 // ---------- 全部過關：顯示中獎畫面 ----------
 function showWin() {
@@ -305,11 +156,9 @@ function initScratchCard() {
   scratchCtx.scale(dpr, dpr);
   scratchCtx.globalCompositeOperation = "source-over";
 
-  // 畫上刮刮樂塗層底色
   scratchCtx.fillStyle = "#c9a15a";
   scratchCtx.fillRect(0, 0, rect.width, rect.height);
 
-  // 塗層上的提示文字
   scratchCtx.fillStyle = "#7a1518";
   scratchCtx.font = "bold 15px sans-serif";
   scratchCtx.textAlign = "center";
@@ -329,7 +178,6 @@ function scratchAt(x, y) {
   scratchCtx.fill();
 }
 
-// 抽樣計算已刮開的面積比例，超過一半就整層淡出，直接露出完整獎品畫面
 function checkScratchProgress() {
   const data = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
   let clearCount = 0;

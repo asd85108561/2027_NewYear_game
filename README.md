@@ -7,12 +7,44 @@
 
 ```
 cny-game/
-├── index.html      首頁 + 三個遊戲畫面（HTML 結構）
-├── style.css        所有樣式
-├── script.js        遊戲邏輯（畫面切換、答案判定）
-├── questions.js      題目資料（之後改題目只要改這個檔案）
+├── index.html        首頁 + 三個遊戲畫面（HTML 結構）
+├── style.css          所有樣式
+├── script.js          主流程（畫面切換、隨機抽題、驗證動畫、刮刮樂互動）
+├── questions.js        題庫資料（之後改題目只要改這個檔案）
+├── random-utils.js     共用亂數工具（種子亂數、洗牌、隨機抽一個）
+├── games/
+│   ├── select-game.js       玩法：多選正確方格
+│   └── minesweeper-game.js  玩法：踩地雷
 └── README.md
 ```
+
+## 題目怎麼運作（題庫 + 隨機抽題）
+
+`questions.js` 現在把題目分成幾個分類（`knowledge` 生活常識、`logic` 數學邏輯、
+`idiom` 成語國文、`news` 時事、`minesweeper` 踩地雷設定），每個分類底下可以放很多題。
+
+玩家每次按下「我不是機器人」的驗證框，遊戲就會：
+
+1. 用當下時間當種子產生一組亂數
+2. 照 `LEVEL_PLAN` 指定的分類順序，每個分類隨機抽一題出來
+3. 把抽到的題目選項位置打散（`shuffle: false` 的題目除外，通常是敘述依賴畫面位置的邏輯題）
+
+所以同一個人玩兩次，關卡類型的順序一樣（照 `LEVEL_PLAN`），但實際題目內容跟選項排列會不一樣。
+
+想調整關卡數量或分類順序：改 `questions.js` 最下面的 `LEVEL_PLAN` 陣列即可，例如：
+
+```js
+const LEVEL_PLAN = ["knowledge", "logic", "idiom", "news", "minesweeper"];
+```
+
+### 之後想加新玩法（例如拼圖、連連看）怎麼做？
+
+1. 在 `games/` 資料夾新增一個檔案，例如 `games/puzzle-game.js`
+2. 照 `games/select-game.js` 開頭的註解，實作 `window.GAMES.puzzle = { start(question, ctx) {...} }` 這個介面
+3. 在 `index.html` 的 `<script>` 區塊，跟其他玩法模組一樣加一行 `<script src="games/puzzle-game.js"></script>`（放在 `script.js` 之前）
+4. 在 `questions.js` 裡新增一關，設定 `type: "puzzle"`
+
+不用改到 `script.js` 主流程，也不會影響到其他玩法。
 
 ## 如何在本機測試（用 VS Code）
 
