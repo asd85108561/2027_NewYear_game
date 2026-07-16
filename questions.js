@@ -78,7 +78,7 @@ const QUESTION_POOLS = {
       size: 2,
       shuffle: false,
       options: [
-        { type: "statement", value: "台灣的國花是梅花。",       correct: true },   // 左上，恆真
+        { type: "statement", value: "今年是2027年。",       correct: true },   // 左上，恆真
         { type: "statement", value: "地球有兩個月亮。",         correct: false },  // 右上，恆假
         { type: "statement", value: "右邊的方格有被選取。",     correct: false },  // 左下
         { type: "statement", value: "左上角的方格是對的。",     correct: true }    // 右下
@@ -182,7 +182,7 @@ const QUESTION_POOLS = {
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "logic", "idiom", "chess", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "logic", "idiom", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單
