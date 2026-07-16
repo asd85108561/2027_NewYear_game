@@ -29,6 +29,7 @@ let currentQuestionIndex = 0;
 let scratchCtx = null;
 let isScratching = false;
 let runQuestions = [];
+let currentRng = null;
 
 // 從圖片清單（IMAGE_POOLS）隨機挑圖片組成一題的選項
 // correctCount 張圖放「正確」資料夾，其餘格數放「錯誤」資料夾
@@ -86,6 +87,7 @@ function buildRunQuestions(rng) {
 const gameCtx = {
   tileGrid,
   gridSub,
+  rng: () => currentRng(),
   setFeedback(text, type) {
     feedback.textContent = text;
     feedback.className = "feedback" + (type ? " " + type : "");
@@ -121,7 +123,8 @@ robotCheckbox.addEventListener("click", () => {
     setTimeout(() => {
       checkOverlay.classList.add("hidden");
       currentQuestionIndex = 0;
-      runQuestions = buildRunQuestions(createSeededRandom(Date.now()));
+      currentRng = createSeededRandom(Date.now());
+      runQuestions = buildRunQuestions(currentRng);
       startQuestion();
       gridOverlay.classList.remove("hidden");
     }, 500);

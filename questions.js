@@ -128,6 +128,27 @@ const QUESTION_POOLS = {
     }
   ],
 
+  // ---------- 西洋棋一步將死 ----------
+  // 套用跟其他題目一樣的「選格子」引擎，只是選項內容變成一步一步的候選走法，
+  // 玩家要判斷哪一步能讓黑方國王無路可逃
+  chess: [
+    {
+      prompt: "♚ 黑王在 a8，♛ 白后在 b6，♔ 白王在 c6，輪到白方，哪一步能將死黑方？",
+      size: 3,
+      options: [
+        { type: "text", value: "后走到 b7（將死）", correct: true },
+        { type: "text", value: "后走到 a7",          correct: false },
+        { type: "text", value: "后走到 b8",          correct: false },
+        { type: "text", value: "后走到 c7",          correct: false },
+        { type: "text", value: "后走到 a6",          correct: false },
+        { type: "text", value: "王走到 d6",          correct: false },
+        { type: "text", value: "后走到 c8",          correct: false },
+        { type: "text", value: "后走到 b5",          correct: false },
+        { type: "text", value: "王走到 c7",          correct: false }
+      ]
+    }
+  ],
+
   // ---------- 溫和時事 ----------
   // 先留空，年底會請 Claude 重新搜尋當年度資訊再補上一批
   news: [],
@@ -148,6 +169,11 @@ const QUESTION_POOLS = {
   minesweeper: [
     { type: "minesweeper", prompt: "小心地雷！翻開所有安全的方格", size: 5, mineCount: 4 },
     { type: "minesweeper", prompt: "小心地雷！翻開所有安全的方格", size: 4, mineCount: 3 }
+  ],
+
+  // ---------- 熄燈禁區設定 ----------
+  lightsout: [
+    { type: "lightsout", prompt: "熄燈禁區！把整個盤面的燈都關掉", size: 3, moves: 5 }
   ]
 };
 
@@ -156,7 +182,7 @@ const QUESTION_POOLS = {
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "logic", "idiom", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "logic", "idiom", "chess", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單
