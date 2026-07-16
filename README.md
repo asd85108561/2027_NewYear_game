@@ -37,6 +37,13 @@ cny-game/
 const LEVEL_PLAN = ["knowledge", "logic", "idiom", "news", "minesweeper"];
 ```
 
+### 想加圖片辨識題（例如山羊題）怎麼做？
+
+1. 把圖片放進 `assets/images/goat/correct/`（正確答案）跟 `assets/images/goat/wrong/`（干擾選項）
+2. 打開 `questions.js`，把檔名貼進 `IMAGE_POOLS.goat.correct` 跟 `IMAGE_POOLS.goat.wrong` 陣列（每張圖一行，取消註解範例那樣的寫法）
+3. 建議 `correct` 至少放 3~5 張、`wrong` 至少放 6~10 張，這樣重複玩才不會每次都看到一樣的照片
+4. 準備好之後，把 `"identify"` 加進 `LEVEL_PLAN` 陣列就會開始出現這一關
+
 ### 之後想加新玩法（例如拼圖、連連看）怎麼做？
 
 1. 在 `games/` 資料夾新增一個檔案，例如 `games/puzzle-game.js`

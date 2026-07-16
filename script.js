@@ -30,6 +30,32 @@ let scratchCtx = null;
 let isScratching = false;
 let runQuestions = [];
 
+// 從圖片清單（IMAGE_POOLS）隨機挑圖片組成一題的選項
+// correctCount 張圖放「正確」資料夾，其餘格數放「錯誤」資料夾
+function buildImageOptions(picked, rng) {
+  const pool = IMAGE_POOLS[picked.imageSet];
+  const size = picked.size || 3;
+  const totalCells = size * size;
+  const correctCount = Math.min(picked.correctCount || 1, pool.correct.length);
+  const wrongCount = totalCells - correctCount;
+
+  const correctPicks = shuffleArray(pool.correct, rng).slice(0, correctCount);
+  const wrongPicks = shuffleArray(pool.wrong, rng).slice(0, wrongCount);
+
+  if (correctPicks.length + wrongPicks.length < totalCells) {
+    console.warn(
+      `圖片題 "${picked.imageSet}" 的圖片數量不夠填滿 ${size}x${size} 格，請到 questions.js 的 IMAGE_POOLS 補上更多圖片檔名`
+    );
+  }
+
+  const options = [
+    ...correctPicks.map((path) => ({ type: "image", value: path, correct: true })),
+    ...wrongPicks.map((path) => ({ type: "image", value: path, correct: false }))
+  ];
+
+  return shuffleArray(options, rng);
+}
+
 // 從題庫（QUESTION_POOLS）跟關卡順序（LEVEL_PLAN）建立這一輪實際要玩的題目清單。
 // 用種子亂數挑題、洗牌選項，讓每次玩都會有點不一樣，但同一輪遊戲內的隨機性是固定的。
 function buildRunQuestions(rng) {
@@ -40,6 +66,11 @@ function buildRunQuestions(rng) {
     // 踩地雷關卡本身就是每次重新灑地雷，不需要洗牌選項
     if (picked.type === "minesweeper") {
       return picked;
+    }
+
+    // 圖片辨識題：選項要從 IMAGE_POOLS 動態組出來
+    if (picked.imageSet) {
+      return { ...picked, options: buildImageOptions(picked, rng) };
     }
 
     // shuffle: false 的題目（例如敘述依賴畫面位置的邏輯題）要保持原本順序

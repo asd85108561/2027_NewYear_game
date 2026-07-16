@@ -52,21 +52,59 @@ const QUESTION_POOLS = {
   ],
 
   // ---------- 數學 / 邏輯 ----------
+  // 2x2 自我指涉邏輯題：每格都是一句話，玩家要推理出「這句話是真是假」，
+  // 而且「是真話」就代表這格要被選取，「是假話」就代表不選。
+  // 有些句子是恆真句/恆假句（例如「1+1=2」），可以直接當推理的起點；
+  // 有些句子會指涉別的格子，需要配合其他格子的結果一起推理。
+  //
+  // 注意：這些題目的敘述都用了「左邊」「上面」這種依賴畫面位置的說法，
+  // 所以都標記 shuffle: false，選項位置固定、不會被隨機打亂
   logic: [
     {
-      // 2x2 自我指涉邏輯題：每格都是一句關於「哪些格子是對的」的敘述，
-      // 玩家要靠推理找出唯一一組「敘述內容跟自己是否被選中互相吻合」的組合
-      //
-      // 注意：這題的敘述用了「左邊」「上面」這種依賴畫面位置的說法，
-      // 所以特別標記 shuffle: false，讓這一題的選項位置固定、不會被隨機打亂
       prompt: "請找出所有「說的是真話」的方格",
       size: 2,
       shuffle: false,
       options: [
-        { type: "statement", value: "右下角的方格也要被選取。", correct: true },   // 左上
-        { type: "statement", value: "左邊的方格說的是假話。",   correct: false },  // 右上
-        { type: "statement", value: "上面的方格沒有被選取。",   correct: false },  // 左下
-        { type: "statement", value: "這一輪剛好有兩格是正確的。", correct: true }  // 右下
+        { type: "statement", value: "右下角的方格也要被選取。", correct: true },
+        { type: "statement", value: "左邊的方格說的是假話。",   correct: false },
+        { type: "statement", value: "上面的方格沒有被選取。",   correct: false },
+        { type: "statement", value: "這一輪剛好有兩格是正確的。", correct: true }
+      ]
+    },
+    {
+      // 恆真句 + 恆假句 + 自我指涉句混搭：左上、右上是固定對錯的知識句，
+      // 左下、右下靠推理另外兩句
+      prompt: "請找出所有「說的是真話」的方格",
+      size: 2,
+      shuffle: false,
+      options: [
+        { type: "statement", value: "台灣的國花是梅花。",       correct: true },   // 左上，恆真
+        { type: "statement", value: "地球有兩個月亮。",         correct: false },  // 右上，恆假
+        { type: "statement", value: "右邊的方格有被選取。",     correct: false },  // 左下
+        { type: "statement", value: "左上角的方格是對的。",     correct: true }    // 右下
+      ]
+    },
+    {
+      prompt: "請找出所有「說的是真話」的方格",
+      size: 2,
+      shuffle: false,
+      options: [
+        { type: "statement", value: "地球是方的。",             correct: false },  // 左上，恆假
+        { type: "statement", value: "1+1=2。",                  correct: true },   // 右上，恆真
+        { type: "statement", value: "上面的方格是對的。",       correct: false },  // 左下
+        { type: "statement", value: "右上角的方格也是對的。",   correct: true }    // 右下
+      ]
+    },
+    {
+      // 這題故意設計成 3 格對、1 格錯，增加變化，不是每次都恰好兩格
+      prompt: "請找出所有「說的是真話」的方格",
+      size: 2,
+      shuffle: false,
+      options: [
+        { type: "statement", value: "台灣最高的山是玉山。",         correct: true },   // 左上，恆真
+        { type: "statement", value: "把常溫的水加熱到100度會結冰。", correct: false },  // 右上，恆假
+        { type: "statement", value: "左上角的方格和我一樣都是對的。", correct: true },  // 左下
+        { type: "statement", value: "右上角的方格是錯的。",         correct: true }    // 右下
       ]
     }
   ],
@@ -94,6 +132,18 @@ const QUESTION_POOLS = {
   // 先留空，年底會請 Claude 重新搜尋當年度資訊再補上一批
   news: [],
 
+  // ---------- 圖片辨識題（例如「下列何者是山羊？」） ----------
+  // 這類題目的選項不是寫死的，而是從下面的 IMAGE_POOLS 隨機挑圖片組成，
+  // 每次玩都會抽到不同張圖、位置也不一樣
+  identify: [
+    {
+      prompt: "下列何者是山羊？",
+      size: 3,          // 3x3 = 9 格
+      imageSet: "goat", // 對應 IMAGE_POOLS.goat
+      correctCount: 3   // 9 格裡有 3 格是正確答案（山羊），其餘 6 格是別的動物
+    }
+  ],
+
   // ---------- 踩地雷關卡設定 ----------
   minesweeper: [
     { type: "minesweeper", prompt: "小心地雷！翻開所有安全的方格", size: 5, mineCount: 4 },
@@ -102,8 +152,39 @@ const QUESTION_POOLS = {
 };
 
 // 這一輪遊戲要出的關卡分類順序，程式會照這個順序、每個分類隨機抽一題。
-// 之後要調整關卡數量、順序，或是把 news 加進來，改這個陣列就好。
+// 之後要調整關卡數量、順序，或是把 news / identify 加進來，改這個陣列就好。
+//
+// 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
+// 不然畫面上的格子會不夠、或是重複同一張圖
 const LEVEL_PLAN = ["knowledge", "logic", "idiom", "minesweeper"];
+
+// ============================================
+// 圖片素材清單
+// ============================================
+// GitHub Pages 是純靜態網站，沒辦法自動掃描資料夾內容，
+// 所以圖片放進資料夾之後，還要「手動」把檔名加進下面對應的陣列，
+// 抽題的時候才抽得到。只要複製貼上檔名就好，不用改其他程式。
+//
+// 山羊題的圖片請放在：
+//   assets/images/goat/correct/  -> 放山羊的照片（例如 goat001.png）
+//   assets/images/goat/wrong/    -> 放長得像山羊但不是山羊的照片（例如 goat101.png）
+//
+// 建議至少準備：correct 3~5 張、wrong 6~10 張，這樣同一題重複玩也比較不會每次都看到一樣的照片
+const IMAGE_POOLS = {
+  goat: {
+    correct: [
+      // 範例，之後把實際檔名貼上來，取消註解就好：
+      // "assets/images/goat/correct/goat001.png",
+      // "assets/images/goat/correct/goat002.png",
+      // "assets/images/goat/correct/goat003.png"
+    ],
+    wrong: [
+      // 範例：
+      // "assets/images/goat/wrong/goat101.png",
+      // "assets/images/goat/wrong/goat102.png"
+    ]
+  }
+};
 
 // 通關後獎勵畫面的文字，之後想改獎品直接改這裡就好
 const PRIZE_TEXT = "中獎了，獲得紅包一包";
