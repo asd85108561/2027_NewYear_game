@@ -13,9 +13,10 @@ cny-game/
 ├── questions.js        題庫資料（之後改題目只要改這個檔案）
 ├── random-utils.js     共用亂數工具（種子亂數、洗牌、隨機抽一個）
 ├── games/
-│   ├── select-game.js       玩法：多選正確方格（也用來做西洋棋將死題）
+│   ├── select-game.js       玩法：多選正確方格
 │   ├── minesweeper-game.js  玩法：踩地雷
-│   └── lights-out-game.js   玩法：熄燈禁區
+│   ├── lights-out-game.js   玩法：熄燈禁區
+│   └── chess-game.js        玩法：西洋棋一步將死（可點棋子移動）
 └── README.md
 ```
 

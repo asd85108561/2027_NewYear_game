@@ -22,6 +22,7 @@
   let selectedTiles = new Set();
 
   function render() {
+    ctx.tileGrid.className = "tile-grid";
     ctx.tileGrid.innerHTML = "";
     ctx.tileGrid.style.setProperty("--grid-size", question.size || 3);
 

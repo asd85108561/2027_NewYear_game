@@ -69,6 +69,7 @@
   }
 
   function render() {
+    ctx.tileGrid.className = "tile-grid";
     ctx.tileGrid.innerHTML = "";
     const total = size * size;
 

@@ -78,7 +78,7 @@ const QUESTION_POOLS = {
       size: 2,
       shuffle: false,
       options: [
-        { type: "statement", value: "今年是2027年。",       correct: true },   // 左上，恆真
+        { type: "statement", value: "台灣的國花是梅花。",       correct: true },   // 左上，恆真
         { type: "statement", value: "地球有兩個月亮。",         correct: false },  // 右上，恆假
         { type: "statement", value: "右邊的方格有被選取。",     correct: false },  // 左下
         { type: "statement", value: "左上角的方格是對的。",     correct: true }    // 右下
@@ -129,23 +129,18 @@ const QUESTION_POOLS = {
   ],
 
   // ---------- 西洋棋一步將死 ----------
-  // 套用跟其他題目一樣的「選格子」引擎，只是選項內容變成一步一步的候選走法，
-  // 玩家要判斷哪一步能讓黑方國王無路可逃
+  // 這一關用專門的棋盤模組（games/chess-game.js）呈現，可以直接點棋子、點目標格子移動。
+  // pieces 是棋盤上的棋子清單，solution 是唯一正確的走法（from -> to）
   chess: [
     {
-      prompt: "♚ 黑王在 a8，♛ 白后在 b6，♔ 白王在 c6，輪到白方，哪一步能將死黑方？",
-      size: 3,
-      options: [
-        { type: "text", value: "后走到 b7（將死）", correct: true },
-        { type: "text", value: "后走到 a7",          correct: false },
-        { type: "text", value: "后走到 b8",          correct: false },
-        { type: "text", value: "后走到 c7",          correct: false },
-        { type: "text", value: "后走到 a6",          correct: false },
-        { type: "text", value: "王走到 d6",          correct: false },
-        { type: "text", value: "后走到 c8",          correct: false },
-        { type: "text", value: "后走到 b5",          correct: false },
-        { type: "text", value: "王走到 c7",          correct: false }
-      ]
+      type: "chess-mate1",
+      prompt: "白方一步將死！點選白方棋子，再點目標格子移動",
+      pieces: [
+        { square: "a8", piece: "k", color: "b" }, // 黑王
+        { square: "b6", piece: "q", color: "w" }, // 白后
+        { square: "c6", piece: "k", color: "w" }  // 白王
+      ],
+      solution: { from: "b6", to: "b7" }
     }
   ],
 
@@ -182,7 +177,7 @@ const QUESTION_POOLS = {
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "logic", "idiom", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "logic", "idiom", "chess", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單

@@ -64,8 +64,8 @@ function buildRunQuestions(rng) {
     const pool = QUESTION_POOLS[poolName];
     const picked = pickRandom(pool, rng);
 
-    // 踩地雷關卡本身就是每次重新灑地雷，不需要洗牌選項
-    if (picked.type === "minesweeper") {
+    // 踩地雷、西洋棋這類玩法沒有 options 陣列（棋盤/地雷版面是另外產生的），不需要洗牌
+    if (picked.type === "minesweeper" || picked.type === "chess-mate1") {
       return picked;
     }
 
