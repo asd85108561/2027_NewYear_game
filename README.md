@@ -10,9 +10,13 @@ cny-game/
 ├── index.html        首頁 + 三個遊戲畫面（HTML 結構）
 ├── style.css          所有樣式
 ├── script.js          主流程（畫面切換、隨機抽題、驗證動畫、刮刮樂互動）
-├── questions.js        題庫資料（之後改題目只要改這個檔案）
+├── questions.js        關卡設定與一般題庫
+├── bank.js             羊年小知識與台灣時事
+├── assets/             首關照片切片
+├── SOURCES.md          照片授權與逐題來源
 ├── random-utils.js     共用亂數工具（種子亂數、洗牌、隨機抽一個）
 ├── games/
+│   ├── family-games.js      紅包記憶配對與迷途羔羊
 │   ├── select-game.js       玩法：多選正確方格
 │   ├── minesweeper-game.js  玩法：踩地雷
 │   ├── lights-out-game.js   玩法：熄燈禁區
@@ -20,10 +24,16 @@ cny-game/
 └── README.md
 ```
 
+## 家庭遊戲
+
+- 紅包記憶配對會先展示 16 張牌 3 秒。翻錯會重新蓋回，不扣分也不限次數。
+- 迷途羔羊有 12 種 4×4 版面。點相鄰綠格移動，吃完兩叢草再回家。可以回頭，不限步數。點「提示一步」會標出通往最近目標的下一格。
+
 ## 題目怎麼運作（題庫 + 隨機抽題）
 
-`questions.js` 現在把題目分成幾個分類（`knowledge` 生活常識、`logic` 數學邏輯、
-`idiom` 成語國文、`news` 時事、`minesweeper` 踩地雷設定），每個分類底下可以放很多題。
+第一關從三張照片抽一張，保留九格位置。照片授權、格號和新聞參考資料見 [SOURCES.md](SOURCES.md)。
+
+羊年與時事敘述由 `bank.js` 管理。羊年從 15 個主題抽 9 個，其中 10 個主題可隨機改用反面敘述。時事從 12 個月共 60 則抽 16 則，整個題庫有 30 則顯示錯誤版本。兩關都保證出現正反選項。
 
 玩家每次按下「我不是機器人」的驗證框，遊戲就會：
 
@@ -36,7 +46,7 @@ cny-game/
 想調整關卡數量或分類順序：改 `questions.js` 最下面的 `LEVEL_PLAN` 陣列即可，例如：
 
 ```js
-const LEVEL_PLAN = ["knowledge", "logic", "idiom", "news", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "logic", "sheep", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
 ```
 
 ### 想加圖片辨識題（例如山羊題）怎麼做？

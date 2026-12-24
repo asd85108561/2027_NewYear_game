@@ -22,7 +22,7 @@
   let selectedTiles = new Set();
 
   function render() {
-    ctx.tileGrid.className = "tile-grid";
+    ctx.tileGrid.className = "tile-grid" + (question.bank ? " bank-grid" : "");
     ctx.tileGrid.innerHTML = "";
     ctx.tileGrid.style.setProperty("--grid-size", question.size || 3);
 
@@ -52,7 +52,7 @@
         } else {
           selectedTiles.add(i);
         }
-        render();
+        tile.classList.toggle("selected", selectedTiles.has(i));
       });
 
       ctx.tileGrid.appendChild(tile);
@@ -64,7 +64,9 @@
       question = q;
       ctx = gameCtx;
       selectedTiles = new Set();
-      ctx.gridSub.textContent = "選好之後點選「驗證」";
+      ctx.gridSub.textContent = q.bank === "news"
+        ? `本題選 ${q.options.filter(o => o.correct).length} 格，再按「驗證」`
+        : q.hint || "選好之後點選「驗證」";
       ctx.setFeedback("", "");
       render();
     },
@@ -79,10 +81,15 @@
         correctIndexes.every((i) => selectedTiles.has(i));
 
       if (isCorrect) {
+        document.getElementById("verifyBtn").disabled = true;
         ctx.setFeedback("驗證成功", "success");
         setTimeout(() => ctx.onComplete(), 500);
       } else {
-        ctx.setFeedback("選擇不正確，請再試一次", "error");
+        const missed = correctIndexes.filter(i => !selectedTiles.has(i)).length;
+        const extra = selectedTiles.size - correctIndexes.length + missed;
+        ctx.setFeedback(question.bank
+          ? `漏選 ${missed} 格，誤選 ${extra} 格，請再試一次`
+          : "選擇不正確，請再試一次", "error");
       }
     }
   };

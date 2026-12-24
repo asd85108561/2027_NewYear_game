@@ -2,7 +2,7 @@
 // 題目資料設定檔
 // ============================================
 //
-// 題目改成「題庫」方式管理：每個分類（knowledge / logic / idiom / news）底下
+// 題目改成「題庫」方式管理：每個分類（knowledge / logic / sheep / news）底下
 // 可以放很多題。遊戲開始時會用當下時間當種子，從每個分類隨機抽一題出來，
 // 而且同一題裡的選項順序也會被打亂，所以每次玩畫面都會有點不一樣。
 //
@@ -30,26 +30,23 @@
 //   "statement" -> 一整句話（例如邏輯題的敘述句），字會自動換行、字級較小
 
 const QUESTION_POOLS = {
+  memory: [{ type: "memory", prompt: "紅包記憶配對｜找出八對圖案" }],
+  lamb: [{ type: "lamb", prompt: "迷途羔羊｜吃完兩叢草再回家" }],
 
-  // ---------- 生活常識 / 科普 ----------
+  // 從左上往右下編號 1–9。圖片不可洗牌。
   knowledge: [
-    {
-      prompt: "請選出所有「屬於水果」的方格",
-      size: 3,
-      options: [
-        { type: "emoji", value: "🍎", label: "蘋果", correct: true },
-        { type: "emoji", value: "🚗", label: "汽車", correct: false },
-        { type: "text",  value: "紅包",              correct: false },
-        { type: "emoji", value: "🍌", label: "香蕉", correct: true },
-        { type: "emoji", value: "🍇", label: "葡萄", correct: true },
-        { type: "text",  value: "桌子",              correct: false },
-        { type: "emoji", value: "🐟", label: "魚",   correct: false },
-        { type: "emoji", value: "🍊", label: "橘子", correct: true },
-        { type: "text",  value: "鞭炮",              correct: false }
-      ]
-    }
-    // 這題偏簡單，之後選定「生活小知識」風格的候選題目後，會換成更有記憶點的題目
-  ],
+    ["bus", "公車", [4,5,6,7,8,9]],
+    ["bike", "腳踏車", [2,4,5,6,7,8,9]],
+    ["hydrant", "消防栓", [2,4,5,6,8,9]]
+  ].map(([id, target, answers]) => ({
+    prompt: `請選出所有包含「${target}」的方格`,
+    hint: "只露出一部分也算，影子不算",
+    shuffle: false,
+    options: Array.from({ length: 9 }, (_, i) => ({
+      type: "image", value: `assets/${id}-${i}.jpg`,
+      label: `照片第 ${i + 1} 格`, correct: answers.includes(i + 1)
+    }))
+  })),
 
   // ---------- 數學 / 邏輯 ----------
   // 2x2 自我指涉邏輯題：每格都是一句話，玩家要推理出「這句話是真是假」，
@@ -109,25 +106,7 @@ const QUESTION_POOLS = {
     }
   ],
 
-  // ---------- 成語 / 國文 ----------
-  idiom: [
-    {
-      prompt: "請選出所有「跟馬有關」的成語",
-      size: 3,
-      options: [
-        { type: "text", value: "馬到成功", correct: true },
-        { type: "text", value: "守株待兔", correct: false },
-        { type: "text", value: "一馬當先", correct: true },
-        { type: "text", value: "畫蛇添足", correct: false },
-        { type: "text", value: "龍馬精神", correct: true },
-        { type: "text", value: "對牛彈琴", correct: false },
-        { type: "text", value: "天馬行空", correct: true },
-        { type: "text", value: "亡羊補牢", correct: false },
-        { type: "text", value: "騎虎難下", correct: false }
-      ]
-    }
-  ],
-
+  sheep: [{ prompt: "羊年小知識｜選出所有正確敘述", size: 3, bank: "sheep" }],
   // ---------- 西洋棋一步將死 ----------
   // 這一關用專門的棋盤模組（games/chess-game.js）呈現，可以直接點棋子、點目標格子移動。
   // pieces 是棋盤上的棋子清單，solution 是唯一正確的走法（from -> to）
@@ -144,9 +123,7 @@ const QUESTION_POOLS = {
     }
   ],
 
-  // ---------- 溫和時事 ----------
-  // 先留空，年底會請 Claude 重新搜尋當年度資訊再補上一批
-  news: [],
+  news: [{ prompt: "2026 台灣回顧｜選出所有正確新聞", size: 4, bank: "news" }],
 
   // ---------- 圖片辨識題（例如「下列何者是山羊？」） ----------
   // 這類題目的選項不是寫死的，而是從下面的 IMAGE_POOLS 隨機挑圖片組成，
@@ -173,11 +150,11 @@ const QUESTION_POOLS = {
 };
 
 // 這一輪遊戲要出的關卡分類順序，程式會照這個順序、每個分類隨機抽一題。
-// 之後要調整關卡數量、順序，或是把 news / identify 加進來，改這個陣列就好。
+// 之後要調整關卡數量、順序，或是把 identify 加進來，改這個陣列就好。
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "logic", "idiom", "chess", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "logic", "sheep", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單

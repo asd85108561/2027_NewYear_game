@@ -404,3 +404,31 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
+
+#gridOverlay { overflow-y: auto; align-items: flex-start; }
+.grid-box { margin: auto; flex-shrink: 0; max-width: 100%; }
+.grid-box:has(.bank-grid) { width: 520px; }
+.bank-grid .statement-tile {
+  aspect-ratio: auto;
+  min-height: 96px;
+  min-width: 0;
+  padding: 12px 4px 6px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  overflow-wrap: anywhere;
+}
+.tile:has(img) { min-width: 0; overflow: hidden; }
+.tile img { position: absolute; inset: 0; }
+.tile.selected:has(img), .bank-grid .selected { outline: 3px solid #1967d2; outline-offset: -3px; }
+.tile.selected img { transform: scale(.86); }
+.tile.selected:has(img)::after, .bank-grid .selected::after {
+  content: "✓"; transform: none; background: #1967d2; color: white;
+  border: 0; border-radius: 50%; font: bold 14px/18px sans-serif;
+  width: 18px; height: 18px; text-align: center; left: 0; top: 0;
+}
+
+.memory .tile, .lamb .tile { font-size: 32px; color: #234639; opacity: 1; }
+.memory .paired { background: #e4f5e9; }
+.lamb .tile:disabled, .memory .tile:disabled { cursor: default; }
+.lamb .tile:enabled { background: #cff4d6; box-shadow: inset 0 0 0 2px #429858; }
+.lamb .tile.suggested { background: #ffe699; box-shadow: inset 0 0 0 4px #ba6700; }
+.lamb-hint { cursor: pointer; background: white; border: none; border-radius: 5px; padding: 5px 8px; color: #17468b; }

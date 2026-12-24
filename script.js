@@ -63,6 +63,7 @@ function buildRunQuestions(rng) {
   return LEVEL_PLAN.map((poolName) => {
     const pool = QUESTION_POOLS[poolName];
     const picked = pickRandom(pool, rng);
+    if (picked.bank) return { ...picked, options: drawStatements(picked.bank, rng) };
 
     // 圖片辨識題：選項要從 IMAGE_POOLS 動態組出來
     if (picked.imageSet) {
@@ -133,6 +134,7 @@ robotCheckbox.addEventListener("click", () => {
 
 // ---------- 顯示目前這一題：依 type 交給對應的玩法模組處理 ----------
 function startQuestion() {
+  verifyBtn.disabled = false;
   const q = runQuestions[currentQuestionIndex];
   const type = q.type || "select";
 
