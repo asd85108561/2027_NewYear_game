@@ -21,6 +21,15 @@
   let ctx = null;
   let selectedTiles = new Set();
 
+  function updateHint() {
+    if (question.bank === "sheep" || question.bank === "news") {
+      const needed = question.options.filter(opt => opt.correct).length;
+      ctx.gridSub.textContent = `請選 ${needed} 格　已選 ${selectedTiles.size} 格`;
+    } else {
+      ctx.gridSub.textContent = question.hint || "選好之後點選「驗證」";
+    }
+  }
+
   function render() {
     ctx.tileGrid.className = "tile-grid" + (question.bank ? " bank-grid" : "");
     ctx.tileGrid.innerHTML = "";
@@ -52,6 +61,7 @@
         } else {
           selectedTiles.add(i);
         }
+        updateHint();
         tile.classList.toggle("selected", selectedTiles.has(i));
       });
 
@@ -64,9 +74,7 @@
       question = q;
       ctx = gameCtx;
       selectedTiles = new Set();
-      ctx.gridSub.textContent = q.bank === "news"
-        ? `本題選 ${q.options.filter(o => o.correct).length} 格，再按「驗證」`
-        : q.hint || "選好之後點選「驗證」";
+      updateHint();
       ctx.setFeedback("", "");
       render();
     },

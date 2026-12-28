@@ -60,9 +60,11 @@ function buildImageOptions(picked, rng) {
 // 從題庫（QUESTION_POOLS）跟關卡順序（LEVEL_PLAN）建立這一輪實際要玩的題目清單。
 // 用種子亂數挑題、洗牌選項，讓每次玩都會有點不一樣，但同一輪遊戲內的隨機性是固定的。
 function buildRunQuestions(rng) {
+  // 同一輪的圖片題共用一疊洗好的照片，依序取出。
+  const photos = shuffleArray(QUESTION_POOLS.knowledge, rng);
   return LEVEL_PLAN.map((poolName) => {
     const pool = QUESTION_POOLS[poolName];
-    const picked = pickRandom(pool, rng);
+    const picked = poolName === "knowledge" ? photos.pop() : pickRandom(pool, rng);
     if (picked.bank) return { ...picked, options: drawStatements(picked.bank, rng) };
 
     // 圖片辨識題：選項要從 IMAGE_POOLS 動態組出來

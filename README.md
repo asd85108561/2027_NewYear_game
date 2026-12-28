@@ -31,9 +31,9 @@ cny-game/
 
 ## 題目怎麼運作（題庫 + 隨機抽題）
 
-第一關從三張照片抽一張，保留九格位置。照片授權、格號和新聞參考資料見 [SOURCES.md](SOURCES.md)。
+前兩關從三張照片抽出不同的兩張，保留九格位置。照片授權、格號和新聞參考資料見 [SOURCES.md](SOURCES.md)。
 
-羊年與時事敘述由 `bank.js` 管理。羊年從 15 個主題抽 9 個，其中 10 個主題可隨機改用反面敘述。時事從 12 個月共 60 則抽 16 則，整個題庫有 30 則顯示錯誤版本。兩關都保證出現正反選項。
+羊年與時事敘述由 `bank.js` 管理。羊年從 15 個主題抽 9 個，其中 10 個主題可隨機改用反面敘述。時事從 12 個月共 60 則抽 16 則，整個題庫有 30 則顯示錯誤版本。兩關都保證出現正反選項，並顯示應選格數和已選格數。時事以台灣熱門話題為主，月份只供編輯查找。
 
 玩家每次按下「我不是機器人」的驗證框，遊戲就會：
 
@@ -46,7 +46,7 @@ cny-game/
 想調整關卡數量或分類順序：改 `questions.js` 最下面的 `LEVEL_PLAN` 陣列即可，例如：
 
 ```js
-const LEVEL_PLAN = ["knowledge", "logic", "sheep", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "knowledge", "sheep", "logic", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
 ```
 
 ### 想加圖片辨識題（例如山羊題）怎麼做？

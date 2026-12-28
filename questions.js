@@ -123,7 +123,7 @@ const QUESTION_POOLS = {
     }
   ],
 
-  news: [{ prompt: "2026 台灣回顧｜選出所有正確新聞", size: 4, bank: "news" }],
+  news: [{ prompt: "2026 熱門話題｜選出正確敘述", size: 4, bank: "news" }],
 
   // ---------- 圖片辨識題（例如「下列何者是山羊？」） ----------
   // 這類題目的選項不是寫死的，而是從下面的 IMAGE_POOLS 隨機挑圖片組成，
@@ -154,7 +154,7 @@ const QUESTION_POOLS = {
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "logic", "sheep", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["knowledge", "knowledge", "sheep", "logic", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單

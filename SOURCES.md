@@ -1,6 +1,6 @@
 # 圖片授權與題庫來源
 
-## 首關照片
+## 前兩關照片
 
 三張照片均取自 Wikimedia Commons，裁切、縮放後切為九張 JPEG。每組切片沿用原照的授權，格號從左上 1 到右下 9，檔名編號則從 0 開始。
 
@@ -10,69 +10,71 @@
 |bike|[BicyclePlymouth](https://commons.wikimedia.org/wiki/File:BicyclePlymouth.jpg) · Chris 73 上傳|[公有領域](https://creativecommons.org/publicdomain/mark/1.0/)|2、4、5、6、7、8、9|
 |hydrant|[Downtown Charlottesville fire hydrant](https://commons.wikimedia.org/wiki/File:Downtown_Charlottesville_fire_hydrant.jpg) · Ben Schumin|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|2、4、5、6、8、9|
 
-## 2026 台灣回顧
+## 2026 台灣熱門話題
 
-資料截至 12 月 24 日，月份依新聞、賽事或活動開始日期。活動類採觀光署公布的行事曆，預報題只問發布的預測。每月順序對應 bank.js，遊戲會打亂順序。
+選題參考 [Google 台灣年度搜尋說明](https://blog.google/intl/zh-tw/products/explore-get-answers/2026-year-in-search/)、[台灣快速竄升榜單](https://trends.withgoogle.com/year-in-search/2026/tw/) 和 [YouTube 台灣年度回顧](https://blog.google/intl/zh-tw/products/explore-get-answers/youtube-end-of-year-2026/)。Google 統計 1 月 1 日至 11 月 23 日的搜尋成長幅度。另選台灣生活、節慶和娛樂事件，並非每則都上榜。
+
+月份供編輯查找，依事件、上映、演出或榜單公布月份分組。遊戲只判斷敘述本身。每列的出處連結以正確事實標示。
 
 |月|格內敘述|判定|事實與出處|
 |---|---|---|---|
-|1|金唱片獎在台北大巨蛋頒獎|正確|[金唱片獎在台北大巨蛋頒獎](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|1|國姓咖啡節改辦在台東|錯誤|[南投國姓辦咖啡節](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081675)|
-|1|金門馬拉松在一月舉行|正確|[金門馬拉松在一月舉行](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081871)|
-|1|今年學測縮成一天|錯誤|[學測連考三天](https://zh.wikipedia.org/wiki/2026年臺灣)|
+|1|霍諾德徒手爬上台北101|正確|[霍諾德徒手爬上台北101](https://en.wikipedia.org/wiki/2026_in_Taiwan)|
+|1|金唱片獎改在台北101屋頂頒獎|錯誤|[韓國金唱片獎在台北大巨蛋舉行](https://zh.wikipedia.org/wiki/第40屆金唱片獎)|
+|1|蔡依林在大巨蛋開唱跨年|正確|[蔡依林在大巨蛋開唱跨年](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|1|澳網是羽球大滿貫賽|錯誤|[澳網是網球大滿貫賽](https://en.wikipedia.org/wiki/2026_Australian_Open)|
 |1|阿里山用日出音樂會迎新年|正確|[阿里山用日出音樂會迎新年](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081803)|
-|2|台北國際書展延至暑假|錯誤|[台北國際書展二月登場](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081683)|
-|2|高雄美濃花海迎春|正確|[高雄美濃花海迎春](https://news.pts.org.tw/article/795104)|
-|2|台灣今年沒派選手參加冬奧|錯誤|[台灣選手赴義大利參加冬奧](https://en.wikipedia.org/wiki/Chinese_Taipei_at_the_2026_Winter_Olympics)|
+|2|《陽光女子合唱團》票房輸給《海角七號》|錯誤|[《陽光女子合唱團》票房超越《海角七號》](https://zh.wikipedia.org/wiki/陽光女子合唱團)|
+|2|台灣有選手參加冬奧花式滑冰|正確|[台灣有選手參加冬奧花式滑冰](https://en.wikipedia.org/wiki/Chinese_Taipei_at_the_2026_Winter_Olympics)|
+|2|2026春節迎接羊年|錯誤|[2026春節迎接馬年](https://zh.wikipedia.org/wiki/2026年臺灣)|
 |2|平溪天燈節在新北登場|正確|[平溪天燈節在新北登場](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081710)|
-|2|桃機估二月十二日不到十萬人|錯誤|[桃機估單日旅客破16萬](https://news.pts.org.tw/article/795138)|
-|3|經典賽台灣延長賽贏南韓|正確|[經典賽台灣延長賽贏南韓](https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_Pool_C)|
-|3|台灣燈會在基隆登場|錯誤|[台灣燈會在嘉義登場](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|3|鹽水蜂炮迎元宵|正確|[鹽水蜂炮迎元宵](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081717)|
-|3|宜蘭綠博今年停辦|錯誤|[宜蘭綠色博覽會三月開幕](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081693)|
-|3|景安站有人在月台抽菸|正確|[景安站有人在月台抽菸](https://news.pts.org.tw/article/799406)|
-|4|龍岡米干節主打義大利麵|錯誤|[桃園龍岡辦米干節](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081714)|
-|4|白沙屯媽祖進香活動登場|正確|[白沙屯媽祖進香活動登場](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081689)|
-|4|五福旅遊個資外洩免罰|錯誤|[五福旅遊個資外洩挨罰](https://news.pts.org.tw/article/803570)|
-|4|日月潭推出夜間賞螢活動|正確|[日月潭推出夜間賞螢活動](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081904)|
-|4|新北鐵道馬拉松只跑個人賽|錯誤|[新北舉辦鐵道馬拉松接力](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081908)|
-|5|屏東黑鮪魚季開跑|正確|[屏東黑鮪魚季開跑](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081692)|
-|5|福隆沙雕季改到冬天|錯誤|[福隆沙雕季五月登場](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081893)|
-|5|台馬海纜修復，東引恢復通訊|正確|[台馬海纜修復，東引恢復通訊](https://news.pts.org.tw/article/810272)|
-|5|《甘露水》紀錄片談朱銘|錯誤|[《甘露水》紀錄片談黃土水](https://news.pts.org.tw/article/808540)|
-|5|資生堂宣布明年關新竹廠|正確|[資生堂宣布明年關新竹廠](https://news.pts.org.tw/article/808268)|
-|6|金曲獎移師台北大巨蛋|錯誤|[金曲獎在台北小巨蛋舉行](https://en.wikipedia.org/wiki/37th_Golden_Melody_Awards)|
-|6|雲林花生泡水後發芽|正確|[雲林花生泡水後發芽](https://news.pts.org.tw/article/812934)|
-|6|秀姑巒溪鐵人賽取消泛舟|錯誤|[秀姑巒溪鐵人賽包含泛舟](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081639)|
-|6|蘭嶼垃圾掩埋場失火|正確|[蘭嶼垃圾掩埋場失火](https://news.pts.org.tw/article/814272)|
-|6|台東取消整季觀星活動|錯誤|[台東推出星空系列活動](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081687)|
-|7|高鐵延伸宜蘭計畫拍板|正確|[高鐵延伸宜蘭計畫拍板](https://news.pts.org.tw/article/819404)|
-|7|台東幼兒健保只補助一半|錯誤|[台東推幼兒健保費全額補助](https://news.pts.org.tw/article/817334)|
-|7|新一代台灣高鐵列車在日本出廠|正確|[新一代台灣高鐵列車在日本出廠](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|7|分科測驗連考五天|錯誤|[分科測驗考兩天](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|7|北投水溝蓋炸飛逾千戶停電|正確|[北投水溝蓋炸飛逾千戶停電](https://news.pts.org.tw/article/819438)|
-|8|高鐵百萬失物是黃金|錯誤|[高鐵清潔員撿到百萬現金](https://news.pts.org.tw/article/822238)|
-|8|宜蘭有人養出約160隻小龜|正確|[宜蘭有人養出約160隻小龜](https://news.pts.org.tw/article/822000)|
-|8|北捷表示拿包包卡門免罰|錯誤|[有旅客用包包卡北捷車門](https://news.pts.org.tw/article/823706)|
-|8|城鎮韌性演習首度演練手機降速|正確|[城鎮韌性演習首度演練手機降速](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|8|中小學延到九月底開學|錯誤|[中小學八月底開學](https://zh.wikipedia.org/wiki/2026年臺灣)|
-|9|台灣亞運電競魔法氣泡奪銅|正確|[台灣亞運電競魔法氣泡奪銅](https://news.pts.org.tw/article/828772)|
-|9|金鼎獎今年沒有台文繪本獲獎|錯誤|[台文繪本獲金鼎獎](https://news.pts.org.tw/article/828500)|
-|9|彰化蛋黃酥排隊潮引來違停罰單|正確|[彰化蛋黃酥排隊潮引來違停罰單](https://news.pts.org.tw/article/828251)|
-|9|白埔產業園區在花蓮動土|錯誤|[高雄白埔產業園區動土](https://news.pts.org.tw/article/828004)|
-|9|研究發現北市鷹巢附近房價偏高|正確|[研究發現北市鷹巢附近房價偏高](https://news.pts.org.tw/article/827800)|
-|10|墾丁今年未見灰面鵟鷹過境|錯誤|[灰面鵟鷹大量飛過墾丁](https://news.pts.org.tw/article/831202)|
-|10|颱風前台鐵高鐵加開班次|正確|[颱風前台鐵高鐵加開班次](https://news.pts.org.tw/article/832568)|
-|10|西嶼最強陣風未達8級|錯誤|[澎湖西嶼陣風達14級](https://news.pts.org.tw/article/832738)|
-|10|颱風期間出現AI假災情照|正確|[颱風期間出現AI假災情照](https://news.pts.org.tw/article/832806)|
-|10|台灣隊在日本亞運獎牌不到10面|錯誤|[台灣隊在日本亞運奪逾50面獎牌](https://en.wikipedia.org/wiki/Chinese_Taipei_at_the_2026_Asian_Games)|
+|2|冬奧移到日本東京舉行|錯誤|[冬奧在義大利舉行](https://en.wikipedia.org/wiki/Chinese_Taipei_at_the_2026_Winter_Olympics)|
+|3|台灣在經典賽延長賽擊敗南韓|正確|[台灣在經典賽延長賽擊敗南韓](https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_Pool_C)|
+|3|TWICE台北場改在小巨蛋|錯誤|[TWICE在台北大巨蛋開唱](https://en.wikipedia.org/wiki/This_Is_For_World_Tour)|
+|3|嘉義台灣燈會有瑪利歐燈區|正確|[嘉義台灣燈會有瑪利歐燈區](https://zh.wikipedia.org/wiki/2026年臺灣燈會)|
+|3|《極限返航》主角潛入深海救地球|錯誤|[《極限返航》主角上太空救地球](https://en.wikipedia.org/wiki/Project_Hail_Mary_(film))|
+|3|台南鹽水用蜂炮迎元宵|正確|[台南鹽水用蜂炮迎元宵](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081717)|
+|4|白沙屯的粉紅超跑是輛跑車|錯誤|[白沙屯媽祖的神轎被叫作粉紅超跑](https://zh.wikipedia.org/wiki/白沙屯媽祖進香)|
+|4|鄧紫棋唱進台北大巨蛋|正確|[鄧紫棋唱進台北大巨蛋](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|4|日月潭夜間賞的是海裡的藍眼淚|錯誤|[日月潭夜間賞螢](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081904)|
+|4|日本樂團ONE OK ROCK來台開唱|正確|[日本樂團ONE OK ROCK來台開唱](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|4|《穿著Prada的惡魔2》講驅魔|錯誤|[《穿著Prada的惡魔2》聚焦時尚圈](https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_2)|
+|5|淡江大橋通車連接淡水和八里|正確|[淡江大橋通車連接淡水和八里](https://zh.wikipedia.org/wiki/淡江大橋)|
+|5|孫燕姿台北演唱會全數取消|錯誤|[孫燕姿來台開演唱會](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|5|《臺灣漫遊錄》拿下國際布克獎|正確|[《臺灣漫遊錄》拿下國際布克獎](https://en.wikipedia.org/wiki/2026_in_Taiwan)|
+|5|福隆沙雕改用冰塊雕刻|錯誤|[福隆沙雕季在海邊登場](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081893)|
+|5|Google發表新版Gemini AI助手|正確|[Google發表新版Gemini AI助手](https://blog.google/intl/zh-tw/sundar-pichai-io-2026/)|
+|6|世足只在美國踢|錯誤|[世足由美加墨三國合辦](https://zh.wikipedia.org/wiki/2026年世界盃足球賽)|
+|6|《玩具總動員5》玩具遇上平板電腦|正確|[《玩具總動員5》玩具遇上平板電腦](https://en.wikipedia.org/wiki/Toy_Story_5)|
+|6|中聯毒油事件出問題的是汽油|錯誤|[食安風波涉及大豆沙拉油](https://zh.wikipedia.org/wiki/2026年中聯油脂大豆沙拉油事件)|
+|6|蔡依林拿下多座金曲獎|正確|[蔡依林拿下多座金曲獎](https://zh.wikipedia.org/wiki/第37屆金曲獎)|
+|6|金曲獎由黃仁勳主持|錯誤|[金曲獎由歌手A-Lin主持](https://zh.wikipedia.org/wiki/第37屆金曲獎)|
+|7|西班牙踢贏阿根廷奪世界盃|正確|[西班牙踢贏阿根廷奪世界盃](https://zh.wikipedia.org/wiki/2026年世界盃足球賽)|
+|7|五月天七月只在線上開唱|錯誤|[五月天在台北大巨蛋開唱](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|7|巴威是2026年的颱風名稱|正確|[巴威是2026年的颱風名稱](https://en.wikipedia.org/wiki/2026_Pacific_typhoon_season)|
+|7|台北羽球公開賽移到東京打|錯誤|[台北羽球公開賽在台北小巨蛋舉行](https://en.wikipedia.org/wiki/2026_Taipei_Open)|
+|7|台灣高鐵新車在日本出廠|正確|[台灣高鐵新車在日本出廠](https://zh.wikipedia.org/wiki/2026年臺灣)|
+|8|瓊斯盃是棒球賽|錯誤|[瓊斯盃是籃球賽](https://en.wikipedia.org/wiki/2026_William_Jones_Cup)|
+|8|韓國女團aespa在台北大巨蛋開唱|正確|[韓國女團aespa在台北大巨蛋開唱](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|8|高鐵百萬失物是一袋金條|錯誤|[高鐵清潔員撿到百萬現金](https://news.pts.org.tw/article/822238)|
+|8|中小學八月底開學|正確|[中小學八月底開學](https://zh.wikipedia.org/wiki/2026年臺灣)|
+|8|演習讓全台手機斷網一整天|錯誤|[城鎮韌性演習測試手機網路降速](https://zh.wikipedia.org/wiki/2026年臺灣)|
+|9|亞運在日本愛知、名古屋登場|正確|[亞運在日本愛知、名古屋登場](https://en.wikipedia.org/wiki/2026_Asian_Games)|
+|9|王冠閎在亞運舉重奪金|錯誤|[王冠閎在亞運游泳奪金](https://zh.wikipedia.org/wiki/2026年亞洲運動會中華台北代表團)|
+|9|台灣打電競拿到亞運獎牌|正確|[台灣打電競拿到亞運獎牌](https://news.pts.org.tw/article/828772)|
+|9|中秋和教師節相隔一個月|錯誤|[中秋節和教師節連成連假](https://zh.wikipedia.org/wiki/2026年臺灣)|
+|9|台灣棒球隊在亞運拿到銅牌|正確|[台灣棒球隊在亞運拿到銅牌](https://zh.wikipedia.org/wiki/2026年亞洲運動會中華台北代表團)|
+|10|中信兄弟拿下台灣大賽冠軍|錯誤|[味全龍拿下台灣大賽冠軍](https://zh.wikipedia.org/wiki/2026年中華職棒總冠軍賽)|
+|10|薔琵颱風侵襲台灣|正確|[薔琵颱風侵襲台灣](https://en.wikipedia.org/wiki/2026_in_Taiwan)|
+|10|林郁婷改打網球拿亞運金牌|錯誤|[林郁婷在亞運拳擊奪金](https://zh.wikipedia.org/wiki/2026年亞洲運動會中華台北代表團)|
+|10|BIGBANG在台北大巨蛋開唱|正確|[BIGBANG在台北大巨蛋開唱](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|10|颱風天網傳災照全是真照片|錯誤|[颱風天有人用AI做假災情照](https://news.pts.org.tw/article/832806)|
 |11|大雪山步道因黑熊出沒暫封|正確|[大雪山步道因黑熊出沒暫封](https://news.pts.org.tw/article/834400)|
-|11|金馬獎在高雄流行音樂中心舉辦|錯誤|[金馬獎在台北流行音樂中心舉辦](https://en.wikipedia.org/wiki/63rd_Golden_Horse_Awards)|
-|11|新版肥胖指引建議也量腰圍|正確|[新版肥胖指引建議也量腰圍](https://news.pts.org.tw/article/835400)|
-|11|潭墘國小復校案敗訴|錯誤|[彰化潭墘國小復校案勝訴](https://news.pts.org.tw/article/837036)|
-|11|雲林農民反映二期稻減產|正確|[雲林農民反映二期稻減產](https://news.pts.org.tw/article/834570)|
-|12|嘉義市把管樂節改為合唱節|錯誤|[嘉義市辦國際管樂節](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081708)|
-|12|台南冬至有季節限定的冬至包|正確|[台南冬至有季節限定的冬至包](https://news.pts.org.tw/article/841100)|
-|12|觀光署排除把補助直給旅客|錯誤|[觀光署考慮國旅補助直給旅客](https://news.pts.org.tw/article/839900)|
-|12|屏東落山風藝術季開幕|正確|[屏東落山風藝術季開幕](https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081870)|
-|12|氣象署估耶誕連假台北低溫逾25度|錯誤|[氣象署估耶誕連假台北恐低於10度](https://news.pts.org.tw/article/841338)|
+|11|劉冠廷以《雙囍》拿金曲歌王|錯誤|[劉冠廷以《雙囍》奪金馬影帝](https://zh.wikipedia.org/wiki/第63屆金馬獎)|
+|11|LINE獲Google Play創新獎|正確|[LINE獲Google Play創新獎](https://blog.google/intl/zh-tw/products/android-chrome-play/googleplay-best-of-2026/)|
+|11|黃仁勳重返輝達後台股暴跌|錯誤|[黃仁勳重返輝達帶動台股大漲](https://news.pts.org.tw/article/837104)|
+|11|《恆星之城》演唱會登上台北大巨蛋|正確|[《恆星之城》演唱會登上台北大巨蛋](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|12|YouTube年度回顧只列出購物紀錄|錯誤|[YouTube年度回顧能看常看的頻道](https://blog.google/intl/zh-tw/products/explore-get-answers/youtube-end-of-year-2026/)|
+|12|世界盃登上台灣熱搜榜首|正確|[世界盃登上台灣熱搜榜首](https://blog.google/intl/zh-tw/products/explore-get-answers/2026-year-in-search/)|
+|12|Google推出的Nano Banana是水果|錯誤|[Nano Banana是AI製圖工具](https://blog.google/intl/zh-tw/products/explore-get-answers/-nano-banana-3/)|
+|12|米津玄師來台開演唱會|正確|[米津玄師來台開演唱會](https://zh.wikipedia.org/wiki/臺北大巨蛋)|
+|12|熱搜的「67」是台灣新區碼|錯誤|[台灣熱搜的「67」是網路迷因](https://blog.google/intl/zh-tw/products/explore-get-answers/2026-year-in-search/)|
