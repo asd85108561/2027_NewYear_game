@@ -108,21 +108,42 @@ const QUESTION_POOLS = {
   ],
 
   sheep: [{ prompt: "羊年小知識｜選出所有正確敘述", size: 3, bank: "sheep" }],
-  // ---------- 西洋棋一步將死 ----------
-  // 這一關用專門的棋盤模組（games/chess-game.js）呈現，可以直接點棋子、點目標格子移動。
-  // pieces 是棋盤上的棋子清單，solution 是唯一正確的走法（from -> to）
+  // 西洋棋一步將死。每列為白方、黑方、唯一解（起點＋終點）。
+  // K 王、Q 后、R 車、B 象、N 馬、P 兵。大寫白方，小寫黑方。
   chess: [
-    {
-      type: "chess-mate1",
-      prompt: "白方一步將死！點選白方棋子，再點目標格子移動",
-      pieces: [
-        { square: "a8", piece: "k", color: "b" }, // 黑王
-        { square: "b6", piece: "q", color: "w" }, // 白后
-        { square: "c6", piece: "k", color: "w" }  // 白王
-      ],
-      solution: { from: "b6", to: "b7" }
-    }
-  ],
+    ["Qb6 Kc6", "ka8", "b6b7"], // Qb7#
+    ["Kg1 Re2", "kg8 pf7 pg7 ph7", "e2e8"], // Re8#
+    ["Kc2 Nd6", "kh8 rg8 pg7 ph7", "d6f7"], // Nf7#
+    ["Kf8 Qf6", "kh7 ph6 pg6", "f6g7"], // Qg7#
+    ["Ka6 Qd4", "rb8 ka8 pa7", "d4a7"], // Qxa7#
+    ["Kh6 Nf5 Bf4", "kh8 bg8", "f4e5"], // Be5#
+    ["Kf7 Rf6 Pg5", "kh7 bh6", "f6h6"], // Rxh6#
+    ["Pf4 Ne3 Kg2", "nh5 kh4 pg4", "e3f5"], // Nf5#
+    ["Kc7 Pb6 Nb4", "nb8 ka8 pa7", "b6b7"], // b7#
+    ["Re6 Kf4 Bh3", "rh6 kh5 ph4", "h3g4"], // Bg4#
+    ["Ka3 Qb1", "pa6 ka5 rb4 na4", "b1b4"], // Qxb4#
+    ["Kc8 Ba6 Bb4", "ka8 nb7 pa7", "a6b7"], // Bxb7#
+    ["Kg7 Pg6 Bg5 Nc4", "ke8 bd7", "c4d6"], // Nd6#
+    ["Re8 Kg5 Re5", "kf7 re7", "e5e7"], // R5xe7#
+    ["Kf5 Ne4 Qa3", "pd5 kd4 pc4 pe3", "a3c3"], // Qc3#
+    ["Kf8 Ph6 Ne6", "kh8 ph7 pg7", "h6g7"], // hxg7#
+    ["Kd7 Bc7 Rd5", "rg8 kf8 ng7 pf7", "c7d6"], // Bd6#
+    ["Bb7 Kh6 Pd6 Nc5", "rg8 kf8 ne8 pf7", "c5d7"], // Nd7#
+    ["Pc6 Kb6 Nc5 Ra4", "rb8 ka8 pb7 na7", "a4a7"], // Rxa7#
+    ["Be7 Ne5 Pc2 Kb2", "pb5 pa5 ka4 bb3", "c2b3"], // cxb3#
+    ["Kf6 Be5 Rf4", "kh8 ph7", "f6f7"], // Kf7#
+  ].map(([white, black, move]) => ({
+    type: "chess-mate1",
+    prompt: "白方一步將死！點選白方棋子，再點目標格子移動",
+    pieces: [white, black].flatMap((side, index) =>
+      side.split(" ").map(token => ({
+        square: token.slice(1),
+        piece: token[0].toLowerCase(),
+        color: index === 0 ? "w" : "b"
+      }))
+    ),
+    solution: { from: move.slice(0, 2), to: move.slice(2) }
+  })),
 
   news: [{ prompt: "2026 熱門話題｜選出正確敘述", size: 4, bank: "news" }],
 
