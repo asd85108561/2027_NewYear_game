@@ -14,7 +14,6 @@ const robotCheckbox = document.getElementById("robotCheckbox");
 
 const gridPrompt = document.getElementById("gridPrompt");
 const gridSub = document.getElementById("gridSub");
-const gridProgress = document.getElementById("gridProgress");
 const tileGrid = document.getElementById("tileGrid");
 const feedback = document.getElementById("feedback");
 const verifyBtn = document.getElementById("verifyBtn");
@@ -142,7 +141,6 @@ function startQuestion() {
 
   gameCtx.setFeedback("", "");
   gridPrompt.textContent = q.prompt;
-  gridProgress.textContent = `第 ${currentQuestionIndex + 1} / ${runQuestions.length} 關`;
 
   // 數字與多選題需要顯示驗證按鈕，其餘玩法靠互動本身判定過關
   verifyBtn.classList.toggle("hidden", type !== "select" && type !== "digits");

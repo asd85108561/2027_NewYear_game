@@ -177,12 +177,6 @@ body {
   margin-top: 4px;
 }
 
-.grid-progress {
-  font-size: 11px;
-  padding: 6px 16px;
-  color: #777;
-  background: #fafafa;
-}
 
 .tile-grid {
   display: grid;
@@ -246,41 +240,6 @@ body {
   border-color: #f4b400;
 }
 
-.chess-board {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  width: 100%;
-  aspect-ratio: 1;
-  border: 1px solid #8a5a2a;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.chess-square {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-}
-
-.chess-square.light {
-  background: #eeeed2;
-}
-
-.chess-square.dark {
-  background: #769656;
-}
-
-.chess-square.selected::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 3px solid #ffd54f;
-  border-radius: 2px;
-}
 
 .tile.selected {
   background: rgba(66, 133, 244, 0.12);
@@ -445,3 +404,82 @@ body {
 }
 .digits-panel input::placeholder { font-size: 16px; letter-spacing: normal; }
 .digits-panel input:focus { outline: 2px solid #1967d2; }
+
+/* 棋盤獨立使用可用寬度，格子的尺寸不受棋子內容影響。 */
+#gridOverlay:has(.chess-board) { padding: 8px; }
+.grid-box:has(.chess-board) {
+  width: min(100%, 560px);
+  width: min(100%, 560px, 100dvh - 138px);
+  border-radius: 10px;
+}
+.grid-box:has(.chess-board) .title { font-weight: 700; font-size: 20px; }
+.grid-box:has(.chess-board) .sub { font-size: 15px; opacity: 1; }
+.grid-box:has(.chess-board) .grid-footer { display: none; }
+.grid-box:has(.chess-board) .feedback {
+  color: #536578;
+  min-height: 40px;
+  padding: 9px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.grid-box:has(.chess-board) .feedback.error { color: #b42c21; }
+.grid-box:has(.chess-board) .feedback.success { color: #216832; }
+.chess-board {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+  container-type: inline-size;
+}
+.chess-square {
+  position: relative;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font: bold clamp(8px, 2.55cqw, 13px)/1 Arial, sans-serif;
+}
+.chess-square.light { background: #f4eedb; color: #527160; }
+.chess-square.dark { background: #739888; color: #fffbea; }
+.chess-square::before, .chess-square::after { position: absolute; }
+.chess-square::before { content: attr(data-rank); top: 2px; left: 2px; }
+.chess-square::after { content: attr(data-file); bottom: 1px; right: 2px; }
+.chess-square svg {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  stroke: #172331;
+  fill: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.chess-square .piece-b { fill: #172331; }
+.chess-square .piece-b .detail { stroke: #f6fafc; }
+.chess-square .detail { fill: none; stroke-width: 1.8; }
+.chess-square.selected {
+  background: #ffe275;
+  color: #583c0e;
+  box-shadow: inset 0 0 0 3px #b76304;
+}
+.chess-square:focus-visible { outline: 3px solid #185abc; outline-offset: -3px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .grid-box:has(.chess-board) {
+    width: min(100%, 100dvh + 186px);
+    display: grid;
+    grid-template-columns: minmax(148px, 1fr) min(100dvh - 16px, 100% - 148px);
+    grid-template-rows: 1fr auto;
+    background: #4285f4;
+  }
+  .grid-box:has(.chess-board) .feedback { background: white; }
+  .chess-board { grid-column: 2; grid-row: 1 / 3; }
+}

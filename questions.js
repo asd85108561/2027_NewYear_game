@@ -134,7 +134,7 @@ const QUESTION_POOLS = {
     ["Kf6 Be5 Rf4", "kh8 ph7", "f6f7"], // Kf7#
   ].map(([white, black, move]) => ({
     type: "chess-mate1",
-    prompt: "白方一步將死！點選白方棋子，再點目標格子移動",
+    prompt: "白方一步將死",
     pieces: [white, black].flatMap((side, index) =>
       side.split(" ").map(token => ({
         square: token.slice(1),
