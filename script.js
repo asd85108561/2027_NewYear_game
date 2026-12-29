@@ -144,8 +144,8 @@ function startQuestion() {
   gridPrompt.textContent = q.prompt;
   gridProgress.textContent = `第 ${currentQuestionIndex + 1} / ${runQuestions.length} 關`;
 
-  // 目前只有「select」玩法需要顯示驗證按鈕，其餘玩法靠互動本身判定過關
-  verifyBtn.classList.toggle("hidden", type !== "select");
+  // 數字與多選題需要顯示驗證按鈕，其餘玩法靠互動本身判定過關
+  verifyBtn.classList.toggle("hidden", type !== "select" && type !== "digits");
 
   const gameModule = window.GAMES && window.GAMES[type];
   if (!gameModule) {

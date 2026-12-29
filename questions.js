@@ -30,6 +30,7 @@
 //   "statement" -> 一整句話（例如邏輯題的敘述句），字會自動換行、字級較小
 
 const QUESTION_POOLS = {
+  digits: [{ type: "digits", prompt: "請輸入圖片中的 4 位數字" }],
   memory: [{ type: "memory", prompt: "紅包記憶配對｜找出八對圖案" }],
   lamb: [{ type: "lamb", prompt: "迷途羔羊｜吃完兩叢草再回家" }],
 
@@ -154,7 +155,7 @@ const QUESTION_POOLS = {
 //
 // 注意：identify 分類要等 IMAGE_POOLS 裡有足夠的圖片檔名之後再加進來，
 // 不然畫面上的格子會不夠、或是重複同一張圖
-const LEVEL_PLAN = ["knowledge", "knowledge", "sheep", "logic", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
+const LEVEL_PLAN = ["digits", "knowledge", "knowledge", "sheep", "logic", "memory", "news", "lamb", "chess", "lightsout", "minesweeper"];
 
 // ============================================
 // 圖片素材清單
